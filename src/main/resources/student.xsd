@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns:tns="http://example.com/student"
+           targetNamespace="http://example.com/student"
+           elementFormDefault="qualified">
+
+    <!-- ═══════════════════════════════════════════════════════════════════════
+         Shared complex type — reused by GetAll list items and response elements
+         ═══════════════════════════════════════════════════════════════════════ -->
+    <xs:complexType name="StudentType">
+        <xs:sequence>
+            <xs:element name="id"        type="xs:long"/>
+            <xs:element name="firstName" type="xs:string"/>
+            <xs:element name="lastName"  type="xs:string"/>
+            <xs:element name="email"     type="xs:string"/>
+            <xs:element name="major"     type="xs:string"/>
+            <xs:element name="gpa"       type="xs:double"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <!-- ═══════════════════════════════════════════════════════════════════════
+         CREATE
+         ═══════════════════════════════════════════════════════════════════════ -->
+    <xs:element name="CreateStudentRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="firstName" type="xs:string"/>
+                <xs:element name="lastName"  type="xs:string"/>
+                <xs:element name="email"     type="xs:string"/>
+                <xs:element name="major"     type="xs:string"/>
+                <xs:element name="gpa"       type="xs:double"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="CreateStudentResponse" type="tns:StudentType"/>
+
+    <!-- ═══════════════════════════════════════════════════════════════════════
+         GET BY ID
+         ═══════════════════════════════════════════════════════════════════════ -->
+    <xs:element name="GetStudentRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="id" type="xs:long"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="GetStudentResponse" type="tns:StudentType"/>
+
+    <!-- ═══════════════════════════════════════════════════════════════════════
+         GET ALL
+         ═══════════════════════════════════════════════════════════════════════ -->
+    <xs:element name="GetAllStudentsRequest">
+        <xs:complexType>
+            <xs:sequence/>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="GetAllStudentsResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="student" type="tns:StudentType"
+                            minOccurs="0" maxOccurs="unbounded"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <!-- ═══════════════════════════════════════════════════════════════════════
+         UPDATE
+         ═══════════════════════════════════════════════════════════════════════ -->
+    <xs:element name="UpdateStudentRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="id"        type="xs:long"/>
+                <xs:element name="firstName" type="xs:string"/>
+                <xs:element name="lastName"  type="xs:string"/>
+                <xs:element name="email"     type="xs:string"/>
+                <xs:element name="major"     type="xs:string"/>
+                <xs:element name="gpa"       type="xs:double"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="UpdateStudentResponse" type="tns:StudentType"/>
+
+    <!-- ═══════════════════════════════════════════════════════════════════════
+         DELETE
+         ═══════════════════════════════════════════════════════════════════════ -->
+    <xs:element name="DeleteStudentRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="id" type="xs:long"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="DeleteStudentResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="message" type="xs:string"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+</xs:schema>

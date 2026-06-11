@@ -1,0 +1,73 @@
+plugins {
+	id 'java'
+	id 'idea'
+	id 'org.springframework.boot' version '4.1.0'
+	id 'io.spring.dependency-management' version '1.1.7'
+}
+
+group = 'com.example'
+version = '0.0.1-SNAPSHOT'
+
+java {
+	toolchain {
+		languageVersion = JavaLanguageVersion.of(21)
+	}
+}
+
+repositories {
+	mavenCentral()
+}
+
+// ── JAXB code-generation configuration ────────────────────────────────────────
+configurations {
+	jaxb
+}
+
+// Generate directly into src/main/java so every IDE sees the classes immediately
+// without needing extra source-root configuration.
+def jaxbOutputDir = 'src/main/java'
+def jaxbGeneratedPkg = 'src/main/java/com/example/crud/student/generated'
+
+tasks.register('generateJaxb', JavaExec) {
+	description = 'Generates Java classes from student.xsd using JAXB XJC'
+	inputs.file('src/main/resources/student.xsd')
+	outputs.dir(jaxbGeneratedPkg)
+
+	classpath    = configurations.jaxb
+	mainClass    = 'com.sun.tools.xjc.XJCFacade'
+	args         = [
+			'-d', jaxbOutputDir,
+			'-p', 'com.example.crud.student.generated',
+			'src/main/resources/student.xsd'
+	]
+}
+
+tasks.named('compileJava') {
+	dependsOn 'generateJaxb'
+}
+// ──────────────────────────────────────────────────────────────────────────────
+
+dependencies {
+	// ── Existing REST (Employee) dependencies ─────────────────────────────────
+	implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+	implementation 'org.springframework.boot:spring-boot-starter-web'
+	compileOnly 'org.projectlombok:lombok'
+	runtimeOnly 'com.h2database:h2'
+	annotationProcessor 'org.projectlombok:lombok'
+	testImplementation 'org.springframework.boot:spring-boot-starter-test'
+	testCompileOnly 'org.projectlombok:lombok'
+	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+	testAnnotationProcessor 'org.projectlombok:lombok'
+
+	// ── SOAP / Spring WS (Student) ────────────────────────────────────────────
+	implementation 'org.springframework.boot:spring-boot-starter-web-services'
+	implementation 'wsdl4j:wsdl4j'
+
+	// ── JAXB XJC (build-time code generation only) ────────────────────────────
+	jaxb 'org.glassfish.jaxb:jaxb-xjc:4.0.5'
+	jaxb 'org.glassfish.jaxb:jaxb-runtime:4.0.5'
+}
+
+tasks.named('test') {
+	useJUnitPlatform()
+}
