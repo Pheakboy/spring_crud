@@ -9,6 +9,8 @@ public interface EmployeeService {
 
     EmployeeResponse create(EmployeeRequest request);
 
+    List<EmployeeResponse> createBatch(List<EmployeeRequest> requests);
+
     EmployeeResponse getById(Long id);
 
     List<EmployeeResponse> getAll();

@@ -3,6 +3,7 @@ package com.example.crud.controller;
 import com.example.crud.dto.EmployeeRequest;
 import com.example.crud.dto.EmployeeResponse;
 import com.example.crud.service.EmployeeService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -20,9 +21,18 @@ public class EmployeeController {
     // ── CREATE ───────────────────────────────────────────────────────────────
 
     @PostMapping
-    public ResponseEntity<EmployeeResponse> create(@RequestBody EmployeeRequest request) {
+    public ResponseEntity<EmployeeResponse> create(@Valid @RequestBody EmployeeRequest request) {
         EmployeeResponse response = employeeService.create(request);
         return ResponseEntity.status(HttpStatus.CREATED).body(response);
+    }
+
+    // ── CREATE (batch) ───────────────────────────────────────────────────────
+
+    @PostMapping("/batch")
+    public ResponseEntity<List<EmployeeResponse>> createBatch(
+            @Valid @RequestBody List<EmployeeRequest> requests) {
+        List<EmployeeResponse> responses = employeeService.createBatch(requests);
+        return ResponseEntity.status(HttpStatus.CREATED).body(responses);
     }
 
     // ── READ (single) ────────────────────────────────────────────────────────

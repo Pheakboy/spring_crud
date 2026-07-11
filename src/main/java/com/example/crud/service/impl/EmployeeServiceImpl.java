@@ -1,4 +1,4 @@
-package com.example.crud.service;
+package com.example.crud.service.impl;
 
 import com.example.crud.dto.EmployeeRequest;
 import com.example.crud.dto.EmployeeResponse;
@@ -6,6 +6,7 @@ import com.example.crud.entity.Employee;
 import com.example.crud.exception.EmployeeNotFoundException;
 import com.example.crud.mapper.EmployeeMapper;
 import com.example.crud.repository.EmployeeRepository;
+import com.example.crud.service.EmployeeService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -25,6 +26,18 @@ public class EmployeeServiceImpl implements EmployeeService {
         Employee employee = employeeMapper.toEntity(request);
         Employee saved = employeeRepository.save(employee);
         return employeeMapper.toResponse(saved);
+    }
+
+    @Override
+    @Transactional
+    public List<EmployeeResponse> createBatch(List<EmployeeRequest> requests) {
+        List<Employee> employees = requests.stream()
+                .map(employeeMapper::toEntity)
+                .toList();
+        List<Employee> saved = employeeRepository.saveAll(employees);
+        return saved.stream()
+                .map(employeeMapper::toResponse)
+                .toList();
     }
 
     @Override
